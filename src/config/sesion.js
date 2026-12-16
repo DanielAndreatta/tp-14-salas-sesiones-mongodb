@@ -37,4 +37,10 @@ function crearSesion() {
     });
 }
 
-module.exports = { crearSesion, nombreCookie, opcionesCookie };
+function compartirUsuario(req, res, next) {
+  res.locals.usuario = req.session.usuario ?? null;
+  res.set("Cache-Control", "no-store");
+  next();
+}
+
+module.exports = { crearSesion, compartirUsuario, nombreCookie, opcionesCookie };

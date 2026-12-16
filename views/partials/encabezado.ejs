@@ -3,5 +3,11 @@
         <a href="/">Inicio</a>
         <a href="/reservas">Listado de Reservas</a>
         <a href="/reservas/nueva">Crear Reserva</a>
+        <% if (usuario) { %>
+            <span>Sesión: <%= usuario.email %></span>
+            <% } else { %>
+                <a href="/auth/registro">Crear cuenta</a>
+                <a href="/auth/login">Iniciar sesión</a>
+                <% } %>
     </nav>
 </header>

@@ -13,6 +13,7 @@ function crearRouterAuth() {
 
 function crearRouterAuthApi() {
   const router = express.Router();
+  router.get("/sesion", auth.verSesion);
   router.post("/registro", auth.registrar);
   router.post("/login", auth.ingresar);
   router.use(auth.manejarErrorAuth);

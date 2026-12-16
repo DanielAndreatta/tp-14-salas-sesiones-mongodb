@@ -51,10 +51,18 @@ function manejarErrorAuth(error, req, res, next) {
   });
 }
 
+function verSesion(req, res) {
+  if (!req.session.usuario) {
+    return res.status(401).json({ error: "Iniciá sesión." });
+  }
+  res.json({ usuario: req.session.usuario });
+}
+
 module.exports = {
   mostrarRegistro,
   registrar,
   mostrarLogin,
   ingresar,
+  verSesion,
   manejarErrorAuth,
 };
