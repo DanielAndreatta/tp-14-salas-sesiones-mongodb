@@ -4,5 +4,7 @@
     </h1>
     <p>Sistema para consultar salas de estudio disponibles y reservar turnos de manera temporal en la biblioteca.</p>
     <a class="boton" href="/reservas">Ver reservas actuales</a>
+    <% if (usuario) { %>
     <a class="boton boton-alt" href="/reservas/nueva">Realizar nueva reserva</a>
+    <% } %>
 </section>
