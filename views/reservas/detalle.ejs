@@ -22,9 +22,11 @@
     </p>
     <br>
     <div class="grupo-botones">
+        <% if (usuario) { %>
         <a class="boton" href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
         <a class="boton" href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
         <a class="boton boton-rojo" href="/reservas/<%= reserva.id %>/eliminar">Eliminar reserva</a>
+        <% } %>
     </div>
     <a class="boton" href="/reservas">Volver al listado</a>
 </article>

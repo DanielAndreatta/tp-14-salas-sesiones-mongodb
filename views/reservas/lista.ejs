@@ -5,7 +5,9 @@
             <%= titulo %>
         </h1>
     </div>
+    <% if (usuario) { %>
     <a class="boton" href="/reservas/nueva">Agregar reserva</a>
+    <% } %>
 </header>
 
 <!-- 1. Formulario de Búsqueda (Usa GET para que los datos viajen en la URL) -->
