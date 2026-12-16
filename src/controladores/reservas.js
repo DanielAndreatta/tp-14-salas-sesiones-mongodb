@@ -38,9 +38,9 @@ function crearControladorReservas(servicioReservas) {
     res.render("reservas/lista", {
       titulo: "Reservas de Salas",
       reservas: resultado.datos, // Los datos de esta página
-      criterios,                 // Para rellenar el formulario
-      resultado,                 // Metadatos (total, paginas, etc.)
-      enlacePagina,              // Para los botones Siguiente/Anterior
+      criterios, // Para rellenar el formulario
+      resultado, // Metadatos (total, paginas, etc.)
+      enlacePagina, // Para los botones Siguiente/Anterior
     });
   }
 
@@ -95,7 +95,15 @@ function crearControladorReservas(servicioReservas) {
       estado: typeof datos.estado === "string" ? datos.estado : "",
     };
 
-    const permitidos = ["estudiante", "email", "sala", "fecha", "turno", "personas", "estado"];
+    const permitidos = [
+      "estudiante",
+      "email",
+      "sala",
+      "fecha",
+      "turno",
+      "personas",
+      "estado",
+    ];
     let hayCamposExtra = false;
 
     for (const campo of Object.keys(datos)) {
@@ -103,7 +111,8 @@ function crearControladorReservas(servicioReservas) {
     }
 
     // 3. Convertimos 'personas' a número validando que no esté vacío
-    const personasParseado = valores.personas.trim() === "" ? NaN : Number(valores.personas);
+    const personasParseado =
+      valores.personas.trim() === "" ? NaN : Number(valores.personas);
 
     // 4. Validación estricta del formulario
     if (
@@ -122,7 +131,8 @@ function crearControladorReservas(servicioReservas) {
       // Si algo falla, devolvemos el HTML 400 con los valores conservados
       return res.status(400).render("reservas/editar", {
         titulo: "Editar reserva",
-        error: "Completá todos los textos correctamente, asegurate de no enviar campos extra, y que personas sea un número entre 1 y 6.",
+        error:
+          "Completá todos los textos correctamente, asegurate de no enviar campos extra, y que personas sea un número entre 1 y 6.",
         id: reserva.id,
         valores: valores,
       });
@@ -136,14 +146,17 @@ function crearControladorReservas(servicioReservas) {
       fecha: valores.fecha.trim(),
       turno: valores.turno.trim(),
       personas: personasParseado,
-      estado: valores.estado.trim()
+      estado: valores.estado.trim(),
     };
 
     // Guardamos el contexto para el manejador de errores
     res.locals.formularioEdicion = { id: reserva.id, valores };
 
     // 6. Usamos el MISMO servicio que usa el PUT de la API
-    const actualizado = await servicioReservas.reemplazar(reserva.id, reemplazo);
+    const actualizado = await servicioReservas.reemplazar(
+      reserva.id,
+      reemplazo,
+    );
 
     if (!actualizado) {
       return res.status(404).render("no-encontrado", {
@@ -187,7 +200,8 @@ function crearControladorReservas(servicioReservas) {
       estado: typeof datos.estado === "string" ? datos.estado : "",
     };
 
-    const campoValido = valores.estado === "pendiente" || valores.estado === "confirmada";
+    const campoValido =
+      valores.estado === "pendiente" || valores.estado === "confirmada";
 
     // Rechazar vacío, opciones inventadas, campos extra y repetidos
     if (Object.keys(datos).length !== 1 || !campoValido) {
