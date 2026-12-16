@@ -4,13 +4,15 @@ const {
   desconectarBaseDatos,
 } = require("./config/base-datos");
 const { crearServicioReservasMongo } = require("./servicios/reservas-mongo");
+const { Usuario } = require("./modelos/usuario");
 const { crearApp } = require("./app");
 
 async function main() {
   const { puerto, formatoRegistro } = leerConfiguracion();
 
-  // Primero, esperamos a que la base de datos se conecte
+  // Primero, esperamos a que la base de datos se conecte y preparamos el índice de usuarios
   await conectarBaseDatos();
+  await Usuario.init();
 
   // Inicializamos el servicio de MongoDB en lugar de usar memoria
   const servicioReservas = crearServicioReservasMongo();
