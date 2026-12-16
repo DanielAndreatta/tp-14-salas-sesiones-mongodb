@@ -7,6 +7,8 @@ function crearRouterAuth() {
   router.get("/login", auth.mostrarLogin);
   router.post("/registro", auth.registrar);
   router.post("/login", auth.ingresar);
+  // Cierre de sesión por POST en la web
+  router.post("/salir", auth.salir);
   router.use(auth.manejarErrorAuth);
   return router;
 }
@@ -16,6 +18,8 @@ function crearRouterAuthApi() {
   router.get("/sesion", auth.verSesion);
   router.post("/registro", auth.registrar);
   router.post("/login", auth.ingresar);
+  // Cierre de sesión por POST en la API
+  router.post("/salir", auth.salir);
   router.use(auth.manejarErrorAuth);
   return router;
 }
