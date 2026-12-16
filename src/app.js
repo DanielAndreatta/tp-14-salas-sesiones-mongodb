@@ -13,9 +13,13 @@ const { crearControladorReservas } = require("./controladores/reservas");
 const { crearRouterReservas } = require("./rutas/reservas");
 const { crearRouterReservasApi } = require("./rutas/reservas-api");
 const { crearRouterAuth, crearRouterAuthApi } = require("./rutas/auth");
+// importamos crearSesion desde config/sesion
+const { crearSesion } = require("./config/sesion");
 
 function crearApp({ servicioReservas, formatoRegistro }) {
   const app = express();
+  // inicializamos app.locals.usuario en null
+  app.locals.usuario = null;
 
   const controlador = crearControladorReservas(servicioReservas);
 
@@ -30,6 +34,8 @@ function crearApp({ servicioReservas, formatoRegistro }) {
   app.use(express.static(path.join(__dirname, "..", "public")));
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
+  // Montamos el middleware de sesión antes de los routers
+  app.use(crearSesion());
 
   app.use("/auth", crearRouterAuth());
   app.use("/api/auth", crearRouterAuthApi());
